@@ -33,3 +33,6 @@ _À compléter avec les infos fournies par Stan (adresse, accès, wifi, équipe 
 
 ## Journal / à faire
 - 19/11/2026 : création de cette fiche dédiée.
+
+## 🛒 À acheter pour la prochaine visite
+- [ ] Combo serpillière + mop (acheter les deux ensemble)
