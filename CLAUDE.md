@@ -33,6 +33,11 @@ _À compléter avec les infos fournies par Stan (adresse, accès, wifi, équipe 
 
 ## Journal / à faire
 - 19/11/2026 : création de cette fiche dédiée.
+- 23/11/2026 : arrivée des clients → fourmis partout (bout de pain oublié dans le placard au-dessus de la plaque à gaz). Clients ont aussi signalé des draps tachés. Message envoyé à la femme de ménage : vérifier qu'aucune nourriture ne reste dans les placards + javel sur les draps blancs/taches.
+
+## Consignes ménage (rappelées à la femme de ménage)
+- Vérifier qu'aucune nourriture ne reste dans les placards (risque de fourmis).
+- Draps blancs : petit coup de javel, surtout s'il y a des taches.
 
 ## 🛒 À acheter pour la prochaine visite
 - [ ] Combo serpillière + mop (acheter les deux ensemble)
