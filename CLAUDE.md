@@ -40,8 +40,10 @@ _À compléter avec les infos fournies par Stan (adresse, accès, wifi, équipe 
   - Taches sur les draps = **taches de sang** (draps + taies). Javel en machine puis lavage à la main : les taches restent → acheter un produit plus fort.
   - Elle ne sait plus où sont les **clés du placard à draps** (dans la chambre) → lui réexpliquer. Prochain passage dimanche ou lundi : si les draps restent tachés, elle les met de côté et utilise des draps neufs du placard.
 
+- 25/11/2026 : réponse de Stan : le placard au-dessus de la plaque est à hauteur de tête (pas besoin de chaise) → à vérifier **à chaque passage**.
+
 ## Consignes ménage (rappelées à la femme de ménage)
-- Vérifier qu'aucune nourriture ne reste dans les placards (risque de fourmis). Placards du haut : 1 fois/mois seulement (santé).
+- Vérifier qu'aucune nourriture ne reste dans les placards (risque de fourmis). Placard au-dessus de la plaque (hauteur de tête) : **à chaque passage**. Autres placards du haut : 1 fois/mois.
 - Draps blancs : petit coup de javel, surtout s'il y a des taches.
 
 ## 🛒 À acheter pour la prochaine visite
