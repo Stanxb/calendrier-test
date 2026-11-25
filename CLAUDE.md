@@ -35,9 +35,16 @@ _À compléter avec les infos fournies par Stan (adresse, accès, wifi, équipe 
 - 19/11/2026 : création de cette fiche dédiée.
 - 23/11/2026 : arrivée des clients → fourmis partout (bout de pain oublié dans le placard au-dessus de la plaque à gaz). Clients ont aussi signalé des draps tachés. Message envoyé à la femme de ménage : vérifier qu'aucune nourriture ne reste dans les placards + javel sur les draps blancs/taches.
 
+- 25/11/2026 : réponse vocale de la femme de ménage :
+  - Placards du haut : elle les fait **1 fois par mois** (dernière fois ~7-8 nov, prochaine en déc.), pas à chaque check-out. Problème de santé (pieds enflés), difficile de monter sur une chaise. Elle propose qu'on cherche quelqu'un d'autre si c'est bloquant. Un peu déçue du reproche.
+  - Taches sur les draps = **taches de sang** (draps + taies). Javel en machine puis lavage à la main : les taches restent → acheter un produit plus fort.
+  - Elle ne sait plus où sont les **clés du placard à draps** (dans la chambre) → lui réexpliquer. Prochain passage dimanche ou lundi : si les draps restent tachés, elle les met de côté et utilise des draps neufs du placard.
+
 ## Consignes ménage (rappelées à la femme de ménage)
-- Vérifier qu'aucune nourriture ne reste dans les placards (risque de fourmis).
+- Vérifier qu'aucune nourriture ne reste dans les placards (risque de fourmis). Placards du haut : 1 fois/mois seulement (santé).
 - Draps blancs : petit coup de javel, surtout s'il y a des taches.
 
 ## 🛒 À acheter pour la prochaine visite
 - [ ] Combo serpillière + mop (acheter les deux ensemble)
+- [ ] Détachant puissant pour taches de sang (la javel ne suffit pas)
+- [ ] Éventuellement des draps blancs de rechange (si ceux tachés sont perdus)
