@@ -42,6 +42,8 @@ _À compléter avec les infos fournies par Stan (adresse, accès, wifi, équipe 
 
 - 25/11/2026 : réponse de Stan : le placard au-dessus de la plaque est à hauteur de tête (pas besoin de chaise) → à vérifier **à chaque passage**.
 
+- 27/11/2026 : avis de la résidence (Aquamarine Villas) : pénurie d'eau, distribution limitée à 6h-8h et 18h-20h. L'appartement a un **réservoir** → normalement pas de souci pour les clients. Message envoyé aux locataires.
+
 ## Consignes ménage (rappelées à la femme de ménage)
 - Vérifier qu'aucune nourriture ne reste dans les placards (risque de fourmis). Placard au-dessus de la plaque (hauteur de tête) : **à chaque passage**. Autres placards du haut : 1 fois/mois.
 - Draps blancs : petit coup de javel, surtout s'il y a des taches.
