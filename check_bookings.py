@@ -43,31 +43,70 @@ def overlaps(a_start, a_end, b_start, b_end):
     return a_start < b_end and b_start < a_end
 
 
-def main():
-    seen = json.load(open(SEEN_FILE)) if os.path.exists(SEEN_FILE) else []
-    old_active = json.load(open(ACTIVE_FILE)) if os.path.exists(ACTIVE_FILE) else {}
-    bookings = fetch_bookings()
-    current_uids = {b["uid"] for b in bookings}
-    today = date.today().isoformat()
+# Booking réémet chaque jour un nouvel UID pour un séjour en cours (date de
+# début = aujourd'hui) : on identifie donc une réservation par sa date de
+# check-out, pas par son UID.
+# Booking ajoute aussi des « fermetures » automatiques très loin dans le futur
+# (fenêtre glissante ~18 mois) : on les ignore pour les notifications.
+HORIZON_DAYS = 365   # check-in plus loin que ça = pas une vraie réservation
+MAX_NIGHTS = 30      # séjour plus long que ça = période fermée
 
-    # Réservations annulées
-    for uid, info in old_active.items():
-        if uid not in current_uids and info["end"] > today:
-            co = date.fromisoformat(info["end"]).strftime("%d/%m/%Y")
+
+def is_real(b, today):
+    nights = (b["end"] - b["start"]).days
+    return (b["start"] - today).days <= HORIZON_DAYS and nights <= MAX_NIGHTS
+
+
+def load_state(bookings, today):
+    raw = json.load(open(SEEN_FILE)) if os.path.exists(SEEN_FILE) else None
+    if isinstance(raw, dict):
+        return raw
+    # Ancien format (liste d'UID) : on reprend les check-out actuels sans
+    # renvoyer de messages.
+    return {
+        "checkouts": sorted({b["end"].isoformat()[:10] for b in bookings
+                            if is_real(b, today)}),
+        "alerts": [],
+        "migrated": True,   # 1er passage : pas de renvoi des alertes déjà faites
+    }
+
+
+def main():
+    bookings = fetch_bookings()
+    today = date.today()
+    today_s = today.isoformat()
+    state = load_state(bookings, today)
+    seen_co = set(state["checkouts"])
+    alerts = set(state["alerts"])
+    silent_alerts = state.get("migrated", False)
+
+    old_active = json.load(open(ACTIVE_FILE)) if os.path.exists(ACTIVE_FILE) else {}
+    if isinstance(old_active, dict):
+        old_ends = {v["end"] if isinstance(v, dict) else k for k, v in old_active.items()}
+    else:
+        old_ends = set(old_active)
+
+    real = [b for b in bookings if is_real(b, today)]
+    current_ends = {b["end"].isoformat()[:10] for b in real}
+
+    # Réservations annulées (check-out disparu du calendrier)
+    for end in sorted(old_ends - current_ends):
+        if end > today_s and end in seen_co:
+            co = date.fromisoformat(end).strftime("%d/%m/%Y")
             send_email("Réservation annulée",
                        f"Bonjour, la réservation avec check-out le {co} "
                        f"a été annulée. Pas besoin de prévoir le nettoyage "
                        f"ce jour-là. Merci !")
+            seen_co.discard(end)
 
-    # Nouvelles réservations
-    for b in bookings:
-        if b["uid"] not in seen:
-            co = b["end"].strftime("%d/%m/%Y")
-            send_email("Nouvelle réservation Booking",
-                       f"Bonjour, on a un nouveau check-out le {co}. "
-                       f"Est-ce que vous pouvez prévoir un nettoyage "
-                       f"pour ce jour-là ? Merci !")
-            seen.append(b["uid"])
+    # Nouvelles réservations (nouveau check-out)
+    for end in sorted(current_ends - seen_co):
+        co = date.fromisoformat(end).strftime("%d/%m/%Y")
+        send_email("Nouvelle réservation Booking",
+                   f"Bonjour, on a un nouveau check-out le {co}. "
+                   f"Est-ce que vous pouvez prévoir un nettoyage "
+                   f"pour ce jour-là ? Merci !")
+        seen_co.add(end)
 
     cal = Calendar()
     cal.add("prodid", "-//Blocage menage//FR")
@@ -83,14 +122,16 @@ def main():
                 for o in bookings
             )
             if conflict:
-                key = f"alert-{b['uid']}-{label}"
-                if key not in seen:
-                    send_email("Blocage impossible",
-                               f"Le blocage {label} la réservation "
-                               f"du {b['start'].strftime('%d/%m/%Y')} au "
-                               f"{b['end'].strftime('%d/%m/%Y')} n'a pas pu "
-                               f"se faire : ces jours sont déjà réservés.")
-                    seen.append(key)
+                key = f"alert-{s.isoformat()[:10]}-{label}"
+                # Pas d'alerte pour un séjour déjà commencé ou une fermeture
+                if b["start"] > today and is_real(b, today) and key not in alerts:
+                    if not silent_alerts:
+                        send_email("Blocage impossible",
+                            f"Le blocage {label} la réservation "
+                            f"du {b['start'].strftime('%d/%m/%Y')} au "
+                            f"{b['end'].strftime('%d/%m/%Y')} n'a pas pu "
+                            f"se faire : ces jours sont déjà réservés.")
+                    alerts.add(key)
                 continue
             ev = Event()
             ev.add("uid", f"{b['uid']}-block-{label}")
@@ -100,11 +141,13 @@ def main():
             ev.add("dtend", e)
             cal.add_component(ev)
 
-    new_active = {b["uid"]: {"end": b["end"].isoformat()[:10]} for b in bookings}
+    # On oublie les check-out passés pour garder les fichiers petits
+    seen_co = {e for e in seen_co if e >= today_s}
     os.makedirs("docs", exist_ok=True)
     open(BLOCK_FILE, "wb").write(cal.to_ical())
-    json.dump(seen, open(SEEN_FILE, "w"))
-    json.dump(new_active, open(ACTIVE_FILE, "w"))
+    json.dump({"checkouts": sorted(seen_co), "alerts": sorted(alerts)},
+              open(SEEN_FILE, "w"))
+    json.dump(sorted(current_ends), open(ACTIVE_FILE, "w"))
 
 
 if __name__ == "__main__":
