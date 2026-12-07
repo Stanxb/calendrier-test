@@ -22,6 +22,7 @@ _À compléter avec les infos fournies par Stan (adresse, accès, wifi, équipe 
 |---|---|---|
 | 23/11/2026 | 30/11/2026 | |
 | 05/12/2026 | 09/12/2026 | |
+| 25/12/2026 | 29/12/2026 | ajoutée le 07/12 ; ménage prévu le **29/12** (confirmé par la femme de ménage). Enchaîne avec l'arrivée du 30/12 |
 | 30/12/2026 | 04/01/2027 | blocage « après » impossible (enchaîne avec la suivante) → ménage le jour même |
 | 05/01/2027 | 12/01/2027 | |
 | 01/10/2027 | 08/05/2028 | 7 mois : probablement une fermeture/indisponibilité Booking, à vérifier |
@@ -43,6 +44,8 @@ _À compléter avec les infos fournies par Stan (adresse, accès, wifi, équipe 
 - 25/11/2026 : réponse de Stan : le placard au-dessus de la plaque est à hauteur de tête (pas besoin de chaise) → à vérifier **à chaque passage**.
 
 - 27/11/2026 : avis de la résidence (Aquamarine Villas) : pénurie d'eau, distribution limitée à 6h-8h et 18h-20h. L'appartement a un **réservoir** → normalement pas de souci pour les clients. Message envoyé aux locataires.
+
+- 07/12/2026 : nouvelle réservation du 25/12 au 29/12 (confirmée dans Booking). La femme de ménage passe le 29/12.
 
 ## Consignes ménage (rappelées à la femme de ménage)
 - Vérifier qu'aucune nourriture ne reste dans les placards (risque de fourmis). Placard au-dessus de la plaque (hauteur de tête) : **à chaque passage**. Autres placards du haut : 1 fois/mois.
