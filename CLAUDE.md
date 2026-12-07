@@ -21,7 +21,7 @@ _À compléter avec les infos fournies par Stan (adresse, accès, wifi, équipe 
 | Check-in | Check-out | Remarque |
 |---|---|---|
 | 23/11/2026 | 30/11/2026 | |
-| 05/12/2026 | 09/12/2026 | |
+| 07/12/2026 | 09/12/2026 | (initialement 05/12, réémise par Booking) |
 | 25/12/2026 | 29/12/2026 | ajoutée le 07/12 ; ménage prévu le **29/12** (confirmé par la femme de ménage). Enchaîne avec l'arrivée du 30/12 |
 | 30/12/2026 | 04/01/2027 | blocage « après » impossible (enchaîne avec la suivante) → ménage le jour même |
 | 05/01/2027 | 12/01/2027 | |
@@ -29,7 +29,7 @@ _À compléter avec les infos fournies par Stan (adresse, accès, wifi, équipe 
 | 2028 (mai) | plusieurs nuits courtes | probablement des blocages Booking, à vérifier |
 
 ## Points à vérifier / idées
-- Les « réservations » de 2027-2028 ressemblent à des dates fermées dans Booking : elles génèrent des messages de ménage inutiles.
+- ✅ Corrigé le 07/12/2026 : fausses notifications. Booking réémet chaque jour un nouvel UID pour un séjour en cours, et ajoute des fermetures automatiques à ~18 mois (2028). Le script identifie maintenant une réservation par sa **date de check-out** et ignore check-in > 365 jours ou séjour > 30 nuits.
 - Le script ne vérifie pas les chevauchements entre blocages (ex. mai 2028).
 
 ## Journal / à faire
